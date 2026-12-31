@@ -1,3 +1,9 @@
+## [1.1.2](https://github.com/farm911-tech/farm911tech-Patches/compare/v1.1.1...v1.1.2) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* skip PairIP VM execution in VMRunner.invoke but keep context creation ([3946dbc](https://github.com/farm911-tech/farm911tech-Patches/commit/3946dbc538c58bd368d962f7168122ec42048205))
+
 ## [1.1.1](https://github.com/farm911-tech/farm911tech-Patches/compare/v1.1.0...v1.1.1) (2026-12-31)
 
 ### 🐛 Bug Fixes

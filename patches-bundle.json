@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-31T17:56:05",
-  "description": "## [1.1.1](https://github.com/farm911-tech/farm911tech-Patches/compare/v1.1.0...v1.1.1) (2026-12-31)\n\n### 🐛 Bug Fixes\n\n* keep PairIP VM startup, only bypass SignatureCheck gates ([d51788e](https://github.com/farm911-tech/farm911tech-Patches/commit/d51788e537121f7dc206a53cac420230cb801dcc))",
-  "download_url": "https://github.com/farm911-tech/farm911tech-Patches/releases/download/v1.1.1/patches-1.1.1.mpp",
+  "created_at": "2026-12-31T18:01:13",
+  "description": "## [1.1.2](https://github.com/farm911-tech/farm911tech-Patches/compare/v1.1.1...v1.1.2) (2026-12-31)\n\n### 🐛 Bug Fixes\n\n* skip PairIP VM execution in VMRunner.invoke but keep context creation ([3946dbc](https://github.com/farm911-tech/farm911tech-Patches/commit/3946dbc538c58bd368d962f7168122ec42048205))",
+  "download_url": "https://github.com/farm911-tech/farm911tech-Patches/releases/download/v1.1.2/patches-1.1.2.mpp",
   "signature_download_url": "",
-  "version": "1.1.1"
+  "version": "1.1.2"
 }

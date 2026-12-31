@@ -1,10 +1,10 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "patches": [
     {
       "name": "Disable PairIP check",
-      "description": "Bypasses Ezan Vakti's PairIP signature check (SignatureCheck.verifyIntegrity/verifySignatureMatches) that blocks re-signed builds with a \"install from Play Store\" error. Tested on 9.5.22-ps (755).",
+      "description": "Bypasses Ezan Vakti's PairIP signature check (SignatureCheck gates + skipping the PairIP VM startup program in VMRunner.invoke) that blocks re-signed builds with a \"install from Play Store\" error. Tested on 9.5.22-ps (755).",
       "default": true,
       "category": null,
       "dependencies": [],
