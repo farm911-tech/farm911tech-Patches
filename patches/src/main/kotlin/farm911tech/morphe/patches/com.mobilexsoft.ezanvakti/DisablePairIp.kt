@@ -21,12 +21,16 @@ import app.morphe.patcher.patch.bytecodePatch
  *    (called from PairIP Application.attachBaseContext)
  *  - Lcom/pairip/SignatureCheck;->verifySignatureMatches(Ljava/lang/String;)Z
  *
- * StartupLauncher.launch() (called from CoreComponentFactory.<clinit>)
- * is deliberately NOT patched: skipping the PairIP VM startup program
- * breaks early app initialization and crashes during provider install
- * (Firebase Crashlytics FileStore NPE on getFilesDir()). The VM program
- * decides via the SignatureCheck gates above, so forcing those to pass
- * is enough.
+ * The PairIP VM startup program (StartupLauncher.launch() from
+ * CoreComponentFactory.<clinit> -> VMRunner.invoke(...)) performs its
+ * own signature/installer check inside the VM and opens the Play Store
+ * on mismatch, so it cannot be fooled via SignatureCheck alone.
+ * VMRunner.invoke() is therefore shortened to only its original first
+ * step - creating/caching the binding-app context via
+ * InitContextProvider - and then returns null without executing the VM
+ * bytecode. Skipping invoke() entirely (e.g. no-oping launch()) breaks
+ * early initialization and crashes during provider install (Firebase
+ * Crashlytics FileStore NPE on getFilesDir()).
  *
  * The PairIP Application.attachBaseContext itself is left alone so that
  * VMRunner.setContext() and the super (EzanVaktiApplication) attach
@@ -36,9 +40,9 @@ import app.morphe.patcher.patch.bytecodePatch
 val disablePairIpPatch = bytecodePatch(
     name = "Disable PairIP check",
     description = "Bypasses Ezan Vakti's PairIP signature check " +
-        "(SignatureCheck.verifyIntegrity/verifySignatureMatches) that blocks " +
-        "re-signed builds with a \"install from Play Store\" error. " +
-        "Tested on 9.5.22-ps (755).",
+        "(SignatureCheck gates + skipping the PairIP VM startup program " +
+        "in VMRunner.invoke) that blocks re-signed builds with a " +
+        "\"install from Play Store\" error. Tested on 9.5.22-ps (755).",
     default = true,
 ) {
     compatibleWith(EzanVaktiCompatibility.EZAN_VAKTI)
@@ -108,10 +112,41 @@ val disablePairIpPatch = bytecodePatch(
             )
         ) hits++
 
+        // PairIP VM execution: keep the original context creation step of
+        // VMRunner.invoke() (needed for early initialization), but skip
+        // executing the VM bytecode, which opens the Play Store on
+        // signature mismatch.
+        try {
+            val fingerprint = Fingerprint(
+                definingClass = "Lcom/pairip/VMRunner;",
+                name = "invoke",
+                returnType = "Ljava/lang/Object;",
+                parameters = listOf(
+                    "Ljava/lang/String;",
+                    "[Ljava/lang/Object;",
+                ),
+            )
+            val method = fingerprint.method
+            if (method != null) {
+                method.addInstructions(
+                    0,
+                    """
+                        invoke-static {}, Lcom/pairip/InitContextProvider;->tryToCreateContextForBindingApp()Landroid/content/Context;
+                        move-result-object v0
+                        invoke-static {v0}, Lcom/pairip/VMRunner;->setContext(Landroid/content/Context;)V
+                        const/4 v0, 0x0
+                        return-object v0
+                    """,
+                )
+                hits++
+            }
+        } catch (_: Exception) {
+        }
+
         if (hits == 0) {
             throw PatchException(
                 "Ezan Vakti: could not find PairIP gates " +
-                    "(SignatureCheck.verifyIntegrity/verifySignatureMatches)."
+                    "(SignatureCheck.verifyIntegrity/verifySignatureMatches, VMRunner.invoke)."
             )
         }
     }
