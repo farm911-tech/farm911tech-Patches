@@ -18,6 +18,39 @@ and patch with [Morphe Desktop](https://github.com/MorpheApp/morphe-desktop) lik
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
+> **[v1.0.0](https://github.com/farm911-tech/farm911tech-Patches/releases/tag/v1.0.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;4 patches total
+<details open>
+<summary>📦 Mackolik&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 8.5.9 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Remove Ads](#remove-ads) | Disables Mackolik ads by forcing the ads-blocked gates (wr/b i/S0) and the overlay interstitial gate (wr/b A2) to true. Tested on 8.5.9 (8590). |  |
+| [Unlock Premium](#unlock-premium) | Unlocks Mackolik PRO by forcing the ads-blocked/PRO gates (wr/b i/S0), the pro-account prefs (R/Z) and the per-sport isPro header getters to true. Tested on 8.5.9 (8590). |  |
+
+</details>
+
+<details open>
+<summary>📦 Ezan Vakti&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 9.5.22-ps | 9.5.22 |
+| :---: | :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Remove Ads](#remove-ads) | Disables Ezan Vakti ads by forcing the ads-enabled gates (Lis/d1;->g/f) to false. Tested on 9.5.22-ps (755). |  |
+| [Unlock Premium](#unlock-premium) | Unlocks Ezan Vakti premium by forcing the RevenueCat entitlement check and the persisted subscriber (isabone) gates to true. Tested on 9.5.22-ps (755). |  |
+
+</details>
+
 <!-- PATCHES_END -->
 
 ### 🛠️ Building locally
