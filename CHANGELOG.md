@@ -1,3 +1,9 @@
+## [1.1.1](https://github.com/farm911-tech/farm911tech-Patches/compare/v1.1.0...v1.1.1) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* keep PairIP VM startup, only bypass SignatureCheck gates ([d51788e](https://github.com/farm911-tech/farm911tech-Patches/commit/d51788e537121f7dc206a53cac420230cb801dcc))
+
 ## [1.1.0](https://github.com/farm911-tech/farm911tech-Patches/compare/v1.0.0...v1.1.0) (2026-12-31)
 
 ### ✨ New Features
