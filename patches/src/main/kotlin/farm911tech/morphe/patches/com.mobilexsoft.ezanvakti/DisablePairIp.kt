@@ -6,36 +6,37 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 
 /**
- * Disable PairIP check for Ezan Vakti (com.mobilexsoft.ezanvakti 9.5.22-ps, versionCode 755).
+ * Disable PairIP check (Java part) for Ezan Vakti
+ * (com.mobilexsoft.ezanvakti 9.5.22-ps, versionCode 755).
  *
  * Ezan Vakti is protected with PairIP:
  *  - Manifest Application is com.pairip.application.Application; its
- *    attachBaseContext() calls VMRunner.setContext() and
- *    SignatureCheck.verifyIntegrity(), which compares the APK signing
- *    certificate (SHA-256, Base64) against a hardcoded expected signature
- *    and throws SignatureTamperedException on mismatch.
+ *    attachBaseContext() calls SignatureCheck.verifyIntegrity(), which
+ *    compares the APK signing certificate (SHA-256, Base64) against a
+ *    hardcoded expected signature and throws SignatureTamperedException
+ *    on mismatch.
  *  - androidx.core.app.CoreComponentFactory.<clinit>() (PairIP-injected)
- *    calls StartupLauncher.launch(), which runs a PairIP VM program.
- *  - VMRunner.<clinit>() loads the native pairipcore library; its
- *    JNI_OnLoad performs its own native signature/installer check and
- *    opens the Play Store on mismatch (observed even when the VM
- *    bytecode itself is skipped), and corrupts early app initialization
- *    (Firebase Crashlytics FileStore NPE via getFilesDir()).
+ *    calls StartupLauncher.launch(), which runs a PairIP VM program in
+ *    the native pairipcore library. That VM program decrypts the app's
+ *    string constants into holder classes (e.g. in
+ *    com.mobilexsoft.ezanvakti.util.geofence.Nygb) - skipping it leaves
+ *    strings null and crashes the app (verified: Firebase Crashlytics
+ *    FileStore NPE from a null decrypted string).
  *
- * Bypass strategy: never load pairipcore and never run the VM program.
- *  - CoreComponentFactory.<clinit> and StartupLauncher.launch -> no-op
- *  - PairIP Application.attachBaseContext -> only super call
- *  - VMRunner.<clinit> (loadLibrary) -> no-op
- *  - VMRunner.invoke -> return null without executing VM bytecode
- *  - SignatureCheck gates -> pass (defense in depth)
+ * This patch therefore only bypasses the Java SignatureCheck gates and
+ * deliberately leaves the VM startup (and string decryption) alone.
+ * Note: the native VM program performs its own signature/installer
+ * check inside pairipcore and may still react to a re-signed APK
+ * (e.g. open the Play Store); defeating that requires patching the
+ * native library, which is out of scope for this bytecode patch.
  */
 @Suppress("unused")
 val disablePairIpPatch = bytecodePatch(
     name = "Disable PairIP check",
-    description = "Bypasses Ezan Vakti's PairIP protection (SignatureCheck, " +
-        "VM startup program and native pairipcore load) that blocks " +
-        "re-signed builds with a \"install from Play Store\" error. " +
-        "Tested on 9.5.22-ps (755).",
+    description = "Bypasses Ezan Vakti's Java PairIP signature check " +
+        "(SignatureCheck.verifyIntegrity/verifySignatureMatches). " +
+        "The native PairIP VM check in pairipcore may still react to " +
+        "re-signed builds. Tested on 9.5.22-ps (755).",
     default = true,
 ) {
     compatibleWith(EzanVaktiCompatibility.EZAN_VAKTI)
@@ -89,62 +90,6 @@ val disablePairIpPatch = bytecodePatch(
 
         var hits = 0
 
-        // Never launch the PairIP VM startup program.
-        if (forceVoid("Landroidx/core/app/CoreComponentFactory;", "<clinit>", emptyList())) hits++
-        if (forceVoid("Lcom/pairip/StartupLauncher;", "launch", emptyList())) hits++
-
-        // PairIP Application: only run the super attach, skip setContext
-        // (which would initialize VMRunner and load pairipcore) and the
-        // signature verification.
-        try {
-            val fingerprint = Fingerprint(
-                definingClass = "Lcom/pairip/application/Application;",
-                name = "attachBaseContext",
-                returnType = "V",
-                parameters = listOf("Landroid/content/Context;"),
-            )
-            val method = fingerprint.method
-            if (method != null) {
-                method.addInstructions(
-                    0,
-                    """
-                        invoke-super {p0, p1}, Lcom/mobilexsoft/ezanvakti/EzanVaktiApplication;->attachBaseContext(Landroid/content/Context;)V
-                        return-void
-                    """,
-                )
-                hits++
-            }
-        } catch (_: Exception) {
-        }
-
-        // Never load the native pairipcore library.
-        if (forceVoid("Lcom/pairip/VMRunner;", "<clinit>", emptyList())) hits++
-
-        // Defense in depth: VM execution and Java signature gates.
-        try {
-            val fingerprint = Fingerprint(
-                definingClass = "Lcom/pairip/VMRunner;",
-                name = "invoke",
-                returnType = "Ljava/lang/Object;",
-                parameters = listOf(
-                    "Ljava/lang/String;",
-                    "[Ljava/lang/Object;",
-                ),
-            )
-            val method = fingerprint.method
-            if (method != null) {
-                method.addInstructions(
-                    0,
-                    """
-                        const/4 v0, 0x0
-                        return-object v0
-                    """,
-                )
-                hits++
-            }
-        } catch (_: Exception) {
-        }
-
         if (
             forceVoid(
                 "Lcom/pairip/SignatureCheck;",
@@ -162,9 +107,8 @@ val disablePairIpPatch = bytecodePatch(
 
         if (hits == 0) {
             throw PatchException(
-                "Ezan Vakti: could not find PairIP gates " +
-                    "(CoreComponentFactory/StartupLauncher, PairIP Application, " +
-                    "VMRunner, SignatureCheck)."
+                "Ezan Vakti: could not find PairIP SignatureCheck gates " +
+                    "(verifyIntegrity/verifySignatureMatches)."
             )
         }
     }
