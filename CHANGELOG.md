@@ -1,3 +1,9 @@
+## [1.1.3](https://github.com/farm911-tech/farm911tech-Patches/compare/v1.1.2...v1.1.3) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* create files dir in PairIP invoke bypass to avoid Firebase NPE ([b31e1c2](https://github.com/farm911-tech/farm911tech-Patches/commit/b31e1c2be750a6a70defe97bec339bdf14618955))
+
 ## [1.1.2](https://github.com/farm911-tech/farm911tech-Patches/compare/v1.1.1...v1.1.2) (2026-12-31)
 
 ### 🐛 Bug Fixes

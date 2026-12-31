@@ -18,7 +18,7 @@ and patch with [Morphe Desktop](https://github.com/MorpheApp/morphe-desktop) lik
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.1.2](https://github.com/farm911-tech/farm911tech-Patches/releases/tag/v1.1.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;5 patches total
+> **[v1.1.3](https://github.com/farm911-tech/farm911tech-Patches/releases/tag/v1.1.3)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;5 patches total
 <details open>
 <summary>📦 Ezan Vakti&nbsp;&nbsp;•&nbsp;&nbsp;3 patches</summary>
 <br>
