@@ -1,3 +1,9 @@
+## [1.1.5](https://github.com/farm911-tech/farm911tech-Patches/compare/v1.1.4...v1.1.5) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* revert PairIP VM skip, keep SignatureCheck bypass only ([795ae5f](https://github.com/farm911-tech/farm911tech-Patches/commit/795ae5fd68c2e4aeedd2bb166f1219b0685ea48f))
+
 ## [1.1.4](https://github.com/farm911-tech/farm911tech-Patches/compare/v1.1.3...v1.1.4) (2026-12-31)
 
 ### 🐛 Bug Fixes
