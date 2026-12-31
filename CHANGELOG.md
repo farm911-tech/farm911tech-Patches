@@ -1,3 +1,9 @@
+## [1.1.4](https://github.com/farm911-tech/farm911tech-Patches/compare/v1.1.3...v1.1.4) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* prevent pairipcore native load in Disable PairIP patch ([4c5f24e](https://github.com/farm911-tech/farm911tech-Patches/commit/4c5f24e82d16bec942ee4613af0690f33cfc9a9b))
+
 ## [1.1.3](https://github.com/farm911-tech/farm911tech-Patches/compare/v1.1.2...v1.1.3) (2026-12-31)
 
 ### 🐛 Bug Fixes
