@@ -25,12 +25,13 @@ import app.morphe.patcher.patch.bytecodePatch
  * CoreComponentFactory.<clinit> -> VMRunner.invoke(...)) performs its
  * own signature/installer check inside the VM and opens the Play Store
  * on mismatch, so it cannot be fooled via SignatureCheck alone.
- * VMRunner.invoke() is therefore shortened to only its original first
- * step - creating/caching the binding-app context via
- * InitContextProvider - and then returns null without executing the VM
- * bytecode. Skipping invoke() entirely (e.g. no-oping launch()) breaks
- * early initialization and crashes during provider install (Firebase
- * Crashlytics FileStore NPE on getFilesDir()).
+ * VMRunner.invoke() is therefore shortened to its original first step -
+ * creating/caching the binding-app context via InitContextProvider -
+ * plus creating the app's files directory (a side effect of the VM
+ * startup program; without it Firebase Crashlytics crashes with an NPE
+ * on getFilesDir() during provider install). It then returns null
+ * without executing the VM bytecode. Skipping invoke() entirely
+ * (e.g. no-oping launch()) breaks early initialization the same way.
  *
  * The PairIP Application.attachBaseContext itself is left alone so that
  * VMRunner.setContext() and the super (EzanVaktiApplication) attach
@@ -132,8 +133,18 @@ val disablePairIpPatch = bytecodePatch(
                     0,
                     """
                         invoke-static {}, Lcom/pairip/InitContextProvider;->tryToCreateContextForBindingApp()Landroid/content/Context;
-                        move-result-object v0
-                        invoke-static {v0}, Lcom/pairip/VMRunner;->setContext(Landroid/content/Context;)V
+                        move-result-object v1
+                        invoke-static {v1}, Lcom/pairip/VMRunner;->setContext(Landroid/content/Context;)V
+                        if-nez v1, :pairip_return
+                        invoke-virtual {v1}, Landroid/content/Context;->getDataDir()Ljava/io/File;
+                        move-result-object v1
+                        if-nez v1, :pairip_return
+                        new-instance v0, Ljava/io/File;
+                        const-string v2, "files"
+                        invoke-direct {v0, v1, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+                        invoke-virtual {v0}, Ljava/io/File;->mkdirs()Z
+                        move-result v0
+                        :pairip_return
                         const/4 v0, 0x0
                         return-object v0
                     """,
