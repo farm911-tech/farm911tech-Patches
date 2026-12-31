@@ -20,8 +20,13 @@ import app.morphe.patcher.patch.bytecodePatch
  *  - Lcom/pairip/SignatureCheck;->verifyIntegrity(Landroid/content/Context;)V
  *    (called from PairIP Application.attachBaseContext)
  *  - Lcom/pairip/SignatureCheck;->verifySignatureMatches(Ljava/lang/String;)Z
- *  - Lcom/pairip/StartupLauncher;->launch()V
- *    (runs the PairIP VM startup program from assets)
+ *
+ * StartupLauncher.launch() (called from CoreComponentFactory.<clinit>)
+ * is deliberately NOT patched: skipping the PairIP VM startup program
+ * breaks early app initialization and crashes during provider install
+ * (Firebase Crashlytics FileStore NPE on getFilesDir()). The VM program
+ * decides via the SignatureCheck gates above, so forcing those to pass
+ * is enough.
  *
  * The PairIP Application.attachBaseContext itself is left alone so that
  * VMRunner.setContext() and the super (EzanVaktiApplication) attach
@@ -31,9 +36,9 @@ import app.morphe.patcher.patch.bytecodePatch
 val disablePairIpPatch = bytecodePatch(
     name = "Disable PairIP check",
     description = "Bypasses Ezan Vakti's PairIP signature check " +
-        "(SignatureCheck.verifyIntegrity/verifySignatureMatches and " +
-        "StartupLauncher.launch) that blocks re-signed builds with a " +
-        "\"install from Play Store\" error. Tested on 9.5.22-ps (755).",
+        "(SignatureCheck.verifyIntegrity/verifySignatureMatches) that blocks " +
+        "re-signed builds with a \"install from Play Store\" error. " +
+        "Tested on 9.5.22-ps (755).",
     default = true,
 ) {
     compatibleWith(EzanVaktiCompatibility.EZAN_VAKTI)
@@ -103,14 +108,10 @@ val disablePairIpPatch = bytecodePatch(
             )
         ) hits++
 
-        // PairIP VM startup program launcher.
-        if (forceVoid("Lcom/pairip/StartupLauncher;", "launch", emptyList())) hits++
-
         if (hits == 0) {
             throw PatchException(
                 "Ezan Vakti: could not find PairIP gates " +
-                    "(SignatureCheck.verifyIntegrity/verifySignatureMatches, " +
-                    "StartupLauncher.launch)."
+                    "(SignatureCheck.verifyIntegrity/verifySignatureMatches)."
             )
         }
     }
