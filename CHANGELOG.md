@@ -1,3 +1,9 @@
+## [1.1.0](https://github.com/farm911-tech/farm911tech-Patches/compare/v1.0.0...v1.1.0) (2026-12-31)
+
+### ✨ New Features
+
+* add Disable PairIP patch for Ezan Vakti ([8905850](https://github.com/farm911-tech/farm911tech-Patches/commit/89058500cf1cfef06cb80ac1940936cf624799d8))
+
 ## 1.0.0 (2026-12-31)
 
 ### 🐛 Bug Fixes

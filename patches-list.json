@@ -1,7 +1,41 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "patches": [
+    {
+      "name": "Disable PairIP check",
+      "description": "Bypasses Ezan Vakti's PairIP signature check (SignatureCheck.verifyIntegrity/verifySignatureMatches and StartupLauncher.launch) that blocks re-signed builds with a \"install from Play Store\" error. Tested on 9.5.22-ps (755).",
+      "default": true,
+      "category": null,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.mobilexsoft.ezanvakti",
+          "name": "Ezan Vakti",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#0E7C3A",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "9.5.22-ps",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "9.5.22",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
     {
       "name": "Remove Ads",
       "description": "Disables Mackolik ads by forcing the ads-blocked gates (wr/b i/S0) and the overlay interstitial gate (wr/b A2) to true. Tested on 8.5.9 (8590).",
