@@ -1,3 +1,9 @@
+## [1.1.7](https://github.com/farm911-tech/farm911tech-Patches/compare/v1.1.6...v1.1.7) (2027-01-01)
+
+### 🐛 Bug Fixes
+
+* remove Ezan Vakti patches ([e3e1e28](https://github.com/farm911-tech/farm911tech-Patches/commit/e3e1e28a645088ebb3b034c5e5a1950e3e172028))
+
 ## [1.1.6](https://github.com/farm911-tech/farm911tech-Patches/compare/v1.1.5...v1.1.6) (2027-01-01)
 
 ### 🐛 Bug Fixes

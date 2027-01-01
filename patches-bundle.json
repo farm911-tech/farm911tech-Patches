@@ -1,7 +1,7 @@
 {
-  "created_at": "2027-01-01T13:38:07",
-  "description": "## [1.1.6](https://github.com/farm911-tech/farm911tech-Patches/compare/v1.1.5...v1.1.6) (2027-01-01)\n\n### 🐛 Bug Fixes\n\n* remove Disable PairIP patch for Ezan Vakti ([5f84a01](https://github.com/farm911-tech/farm911tech-Patches/commit/5f84a0119e7033faba0355e370647e2272613ee9))",
-  "download_url": "https://github.com/farm911-tech/farm911tech-Patches/releases/download/v1.1.6/patches-1.1.6.mpp",
+  "created_at": "2027-01-01T14:20:42",
+  "description": "## [1.1.7](https://github.com/farm911-tech/farm911tech-Patches/compare/v1.1.6...v1.1.7) (2027-01-01)\n\n### 🐛 Bug Fixes\n\n* remove Ezan Vakti patches ([e3e1e28](https://github.com/farm911-tech/farm911tech-Patches/commit/e3e1e28a645088ebb3b034c5e5a1950e3e172028))",
+  "download_url": "https://github.com/farm911-tech/farm911tech-Patches/releases/download/v1.1.7/patches-1.1.7.mpp",
   "signature_download_url": "",
-  "version": "1.1.6"
+  "version": "1.1.7"
 }
