@@ -1,3 +1,13 @@
+## [1.2.0](https://github.com/farm911-tech/farm911tech-Patches/compare/v1.1.7...v1.2.0) (2027-01-01)
+
+### 🐛 Bug Fixes
+
+* **lmr:** retrigger dev prerelease after tag cleanup ([f20f6ea](https://github.com/farm911-tech/farm911tech-Patches/commit/f20f6ea778cf0127af96308ef54f41d4a2ef0808))
+
+### ✨ New Features
+
+* **lmr:** add clean Unlock Premium patch for 6.8.8 ([2f75fb9](https://github.com/farm911-tech/farm911tech-Patches/commit/2f75fb9aad27ec5293b7e608b517654d256c1733))
+
 ## [1.2.0-dev.1](https://github.com/farm911-tech/farm911tech-Patches/compare/v1.1.7...v1.2.0-dev.1) (2027-01-01)
 
 ### ✨ New Features

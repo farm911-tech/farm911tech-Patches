@@ -18,7 +18,7 @@ and patch with [Morphe Desktop](https://github.com/MorpheApp/morphe-desktop) lik
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.2.0-dev.1](https://github.com/farm911-tech/farm911tech-Patches/releases/tag/v1.2.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;3 patches total
+> **[v1.2.0](https://github.com/farm911-tech/farm911tech-Patches/releases/tag/v1.2.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;3 patches total
 <details open>
 <summary>📦 Mackolik&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
