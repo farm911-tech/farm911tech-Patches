@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.1.7",
+  "version": "1.2.0-dev.1",
   "patches": [
     {
       "name": "Remove Ads",
@@ -46,6 +46,33 @@
           "targets": [
             {
               "version": "8.5.9",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock Premium",
+      "description": "Unlocks LMR premium permanently: ad-free playback, no premium prompts and no active subscription requirement. The signing-certificate check is also passed so the app does not fall back into limited mode after patching. Tested on 6.8.8 (688).",
+      "default": true,
+      "category": null,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.lmr.lfm",
+          "name": "LMR - Copyleft Music",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1DB954",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "6.8.8",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,

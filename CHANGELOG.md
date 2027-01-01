@@ -1,3 +1,9 @@
+## [1.2.0-dev.1](https://github.com/farm911-tech/farm911tech-Patches/compare/v1.1.7...v1.2.0-dev.1) (2027-01-01)
+
+### ✨ New Features
+
+* **lmr:** add clean Unlock Premium patch for 6.8.8 ([2f75fb9](https://github.com/farm911-tech/farm911tech-Patches/commit/2f75fb9aad27ec5293b7e608b517654d256c1733))
+
 ## [1.1.7](https://github.com/farm911-tech/farm911tech-Patches/compare/v1.1.6...v1.1.7) (2027-01-01)
 
 ### 🐛 Bug Fixes
