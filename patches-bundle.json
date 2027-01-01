@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-31T18:23:50",
-  "description": "## [1.1.5](https://github.com/farm911-tech/farm911tech-Patches/compare/v1.1.4...v1.1.5) (2026-12-31)\n\n### 🐛 Bug Fixes\n\n* revert PairIP VM skip, keep SignatureCheck bypass only ([795ae5f](https://github.com/farm911-tech/farm911tech-Patches/commit/795ae5fd68c2e4aeedd2bb166f1219b0685ea48f))",
-  "download_url": "https://github.com/farm911-tech/farm911tech-Patches/releases/download/v1.1.5/patches-1.1.5.mpp",
+  "created_at": "2027-01-01T13:38:07",
+  "description": "## [1.1.6](https://github.com/farm911-tech/farm911tech-Patches/compare/v1.1.5...v1.1.6) (2027-01-01)\n\n### 🐛 Bug Fixes\n\n* remove Disable PairIP patch for Ezan Vakti ([5f84a01](https://github.com/farm911-tech/farm911tech-Patches/commit/5f84a0119e7033faba0355e370647e2272613ee9))",
+  "download_url": "https://github.com/farm911-tech/farm911tech-Patches/releases/download/v1.1.6/patches-1.1.6.mpp",
   "signature_download_url": "",
-  "version": "1.1.5"
+  "version": "1.1.6"
 }
